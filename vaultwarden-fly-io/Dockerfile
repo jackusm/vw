@@ -19,7 +19,7 @@ RUN set -eux; \
     chmod +x geesefs
 
 # Runs as root: GeeseFS/FUSE requires it (see mount_s3 note in entrypoint.sh).
-FROM ghcr.io/dani-garcia/vaultwarden:1.37.5-alpine@sha256:bbe684a02d6b0db54256ff88eac9754f4519284a7b26314afc241fd7d0918191
+FROM ghcr.io/dani-garcia/vaultwarden:1.38.0-alpine@sha256:2a74f1a9c84a5c51a516e506628b0ceadc4b86d59612857a724f4a0f91aa9707
 RUN apk add --no-cache age fuse jq openssl
 COPY --from=litestream /litestream /usr/bin/litestream
 COPY --from=geesefs /geesefs /usr/bin/geesefs
